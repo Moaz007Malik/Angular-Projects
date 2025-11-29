@@ -1,0 +1,26 @@
+<div class="p-6 max-w-xl mx-auto bg-white rounded-lg shadow">
+  <h1 class="text-2xl font-bold mb-4">{{ isEdit ? 'Edit' : 'Add' }} Course</h1>
+  <form (ngSubmit)="submit()" class="space-y-4">
+    <input type="text" [(ngModel)]="formData.name" name="name" placeholder="Name" class="input" aria-label="Name" required>
+    <input type="text" [(ngModel)]="formData.code" name="code" placeholder="Code" class="input" aria-label="Code" required>
+    <input type="text" [(ngModel)]="formData.teacher" name="teacher" placeholder="Teacher" class="input" aria-label="Teacher" required>
+    <input type="text" [(ngModel)]="formData.semester" name="semester" placeholder="Semester" class="input" aria-label="Semester" required>
+    <div class="flex gap-2">
+      <button type="submit" class="btn">{{ isEdit ? 'Update' : 'Add' }}</button>
+      <button type="button" (click)="resetForm()" class="btn bg-gray-400">Clear</button>
+    </div>
+  </form>
+
+  <h2 class="text-xl font-semibold mt-6">Courses</h2>
+  <ul class="mt-4 space-y-2">
+    <li *ngFor="let c of courses" class="p-3 bg-gray-100 rounded flex justify-between items-center">
+      <div>
+        <strong>{{ c.name }}</strong> ({{ c.code }}) - {{ c.teacher }}, {{ c.semester }}
+      </div>
+      <div class="flex gap-2">
+        <button (click)="edit(c)" class="btn bg-blue-500">Edit</button>
+        <button (click)="delete(c.id)" class="btn bg-red-500">Delete</button>
+      </div>
+    </li>
+  </ul>
+</div>

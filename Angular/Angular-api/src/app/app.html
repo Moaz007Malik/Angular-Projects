@@ -1,0 +1,89 @@
+<h1 class="heading">University Management System</h1>
+
+<p class="description">
+  This application demonstrates how to make API calls using Angular services.
+</p>
+
+<form #userForm="ngForm" (ngSubmit)="addUser(userForm.value)" class="user-form">
+  <input
+    type="number"
+    name="USER_ID"
+    placeholder="ID"
+    aria-label="ID"
+    [ngModel]="selectedUser?.USER_ID"
+    class="form-input"
+  />
+
+  <input
+    type="text"
+    name="USER_NAME"
+    placeholder="Name"
+    aria-label="Name"
+    [ngModel]="selectedUser?.USER_NAME"
+    class="form-input"
+  />
+
+  <input
+    type="text"
+    name="USER_EMAIL"
+    placeholder="Email"
+    aria-label="Email"
+    [ngModel]="selectedUser?.USER_EMAIL"
+    class="form-input"
+  />
+
+  <input
+    type="text"
+    name="COURSES"
+    placeholder="Enter your courses"
+    aria-label="Courses"
+    [ngModel]="selectedUser?.COURSES"
+    class="form-input"
+  />
+
+  <div style="display: flex;">
+  <h3>
+    Is your user authorized?
+  </h3>
+  <input
+    type="checkbox"
+    name="IS_AUTH_TO_REG"
+    placeholder="Is Authorized to register?"
+    aria-label="Is authorized?"
+    [ngModel]="selectedUser?.IS_AUTH_TO_REG"
+    class="form-input"
+  />
+  </div>
+
+  <label for="type">Choose Type:</label>
+
+<select name="USER_TYPE" id="type" [ngModel]="selectedUser?.USER_TYPE">
+  <option value="student">Student</option>
+  <option value="teacher">Teacher</option>
+</select>
+
+  
+
+  <button type="submit" class="btn submit-btn">
+    {{ selectedUser ? 'Update User' : 'Add User' }}
+  </button>
+</form>
+
+<div class="user-list">
+  @for (item of users; track item) {
+  <div class="user-card">
+    <h2>{{ item.USER_ID }}</h2>
+    <h3>{{ item.USER_NAME }}</h3>
+    <p>{{ item.USER_EMAIL }}</p>
+    <p>{{item.COURSES}}</p>
+    <p>{{item.IS_AUTH_TO_REG}}</p>
+    <p>{{item.USER_TYPE}}</p>
+    <div class="actions">
+      <button (click)="deleteUser(item)" class="btn delete-btn">Delete</button>
+      <button (click)="selectUser(item)" class="btn update-btn">Update</button>
+    </div>
+  </div>
+  }
+</div>
+
+<router-outlet />

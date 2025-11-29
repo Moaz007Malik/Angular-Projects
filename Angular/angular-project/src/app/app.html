@@ -1,0 +1,111 @@
+<!-- <h1>Basic React Forms</h1> -->
+<!-- <form action="" method=""> -->
+<!-- <input type="text" aria-label="name" placeholder="Enter your name: " [formControl]="name"/>
+  <br>
+  <br>
+  <input type="text" aria-label="password" placeholder="Enter your password: " [formControl]="password"/>
+  <br><br>
+  <button (click)="login()">Login</button>
+  <button (click)="update()">Update</button> -->
+
+<!-- </form> -->
+
+<!-- <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+  <input
+    type="text"
+    aria-label="name"
+    placeholder="Enter your name: "
+    formControlName="name"
+  />
+  <span *ngIf="name?.hasError('required')">Name is Required</span>
+  <span *ngIf="name?.invalid && (name?.touched || name?.dirty)"
+    >Please Enter your name</span
+  >
+  <br /><br />
+  <input
+    type="text"
+    aria-label="password"
+    placeholder="Enter your password: "
+    formControlName="password"
+  />
+  <span *ngIf="password?.hasError('required')">Password is Required</span>
+  <span *ngIf="password?.invalid && (password?.touched || password?.dirty)"
+    >Please Enter your password</span
+  >
+  <br /><br />
+  <input
+    type="text"
+    aria-label="email"
+    placeholder="Enter your email: "
+    formControlName="email"
+  />
+  <span *ngIf="email?.hasError('required')">Email is Required</span>
+  <span *ngIf="email?.invalid && (email?.touched || email?.dirty)"
+    >Please Enter your email</span
+  >
+  <br /><br />
+  <button>Submit</button>
+</form> -->
+
+<!-- <h1>Template Driven Forms</h1>
+
+<form #userForm="ngForm" (ngSubmit)="addDetails(userForm.value)">
+  <input #name="ngModel" type="text" required placeholder="Enter your name: " name="name" aria-label="name" ngModel/>
+  <span *ngIf="name.invalid && name.touched">Name is required!</span>
+  <br><br>
+  <input #password="ngModel" type="text" minlength="5" maxlength="10" required placeholder="Enter your password: " name="password" aria-label="password" ngModel/>
+  <span *ngIf="password.invalid && password.touched">Please enter valid password!</span>
+  <br><br>
+  <input #email="ngModel" type="text" email required placeholder="Enter your email: " name="email" aria-label="email" ngModel/>
+  <span *ngIf="email.invalid && email.touched">Please enter valid email!</span>
+  <br><br>
+  <input #address="ngModel" type="text" pattern="[a-zA-Z0-9\s]+" required placeholder="Enter your address: " name="address" aria-label="address" ngModel/>
+  <span *ngIf="address.invalid && address.touched">Please enter valid address!</span>
+  <br><br>
+  <select #gender="ngModel" required name="gender" ngModel>
+    <option value="" disabled selected>Select Gender</option>
+    <option value="male">Male</option>
+    <option value="female">Female</option>
+  </select>
+  <span *ngIf="gender.invalid && gender.touched">Please select your gender!</span>
+  <br><br>
+  <input #range="ngModel" required type="range" name="range" min="0" max="30" aria-label="range" ngModel/>
+  <span *ngIf="range.invalid && range.touched">Please select a range!</span>
+  <br><br>
+  <button [disabled]="userForm.invalid" type="submit">Submit</button>
+</form>
+
+<h2>{{userDetails?.name}}</h2> <br />
+<h2>{{userDetails?.password}}</h2> <br />
+<h2>{{userDetails?.email}}</h2> <br />
+<h2>{{userDetails?.address}}</h2> <br />
+<h2>{{userDetails?.gender}}</h2> <br />
+<h2>{{userDetails?.range}}</h2> <br /> -->
+
+
+<h1>Angular Project</h1>
+<!-- <app-user [user]="userName" city="Lahore"></app-user> -->
+<!-- 
+<select #selectedUser (change)="onUserChange(selectedUser.value)">
+    <option value="" disabled selected>Select a user</option>
+    <option value="Moaz">Moaz</option>
+    <option value="Sam">Sam</option>
+    <option value="Peter">Peter</option>
+    <option value="Lance">Lance</option>
+    <option value="Diaz">Diaz</option>
+</select> -->
+
+<!-- @for (user of users; track user) { -->
+<!-- <app-user [user]="user"></app-user> -->
+<!-- } -->
+
+<!-- <app-user (getUsers)="handleUsers($event)"></app-user> -->
+<!-- <app-user (myUsers)="handleUsers($event)"></app-user> -->
+
+
+<!-- @for (user of users; track user) {
+<h1>{{user}}</h1> 
+} -->
+
+
+<router-outlet />
